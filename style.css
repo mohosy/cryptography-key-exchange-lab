@@ -1,0 +1,123 @@
+:root {
+  --bg: #080d14;
+  --panel: #111b2a;
+  --line: #30455f;
+  --text: #edf4ff;
+  --muted: #aec1da;
+  --accent: #84f0c6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 13% 0%, #273a55, #070c13 42%), linear-gradient(180deg, #0b1320, #070c12);
+}
+
+.layout {
+  min-height: 100vh;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 360px 1fr;
+}
+
+.panel,
+.workspace {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.panel {
+  padding: 1rem;
+  display: grid;
+  gap: 0.72rem;
+  align-content: start;
+}
+
+.workspace {
+  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.full { grid-column: span 2; }
+
+h1 { margin: 0; font-size: clamp(1.2rem, 2.8vw, 1.84rem); }
+p { margin: 0; color: var(--muted); line-height: 1.35; }
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+input,
+button {
+  width: 100%;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0b1522;
+  color: var(--text);
+  padding: 0.55rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check input {
+  width: auto;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.54rem;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0a1320;
+  padding: 0.72rem;
+}
+
+.card h2 { margin: 0 0 0.45rem; font-size: 1rem; }
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.83rem;
+  max-height: 260px;
+  overflow: auto;
+}
+
+canvas {
+  width: 100%;
+  height: 280px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: block;
+  background: #09111b;
+}
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: 1fr; }
+  .full { grid-column: span 1; }
+}

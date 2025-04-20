@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptography Key Exchange Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Cryptography Key Exchange Lab</h1>
+      <p>Explore Diffie-Hellman key agreement, shared-secret derivation, and active man-in-the-middle attacks.</p>
+
+      <label>
+        Prime Modulus (p)
+        <input id="prime" type="number" min="101" value="2089" />
+      </label>
+
+      <label>
+        Generator (g)
+        <input id="generator" type="number" min="2" value="2" />
+      </label>
+
+      <label>
+        Alice Secret (a)
+        <input id="aliceSecret" type="number" min="2" value="237" />
+      </label>
+
+      <label>
+        Bob Secret (b)
+        <input id="bobSecret" type="number" min="2" value="881" />
+      </label>
+
+      <label class="check">
+        <input id="mitm" type="checkbox" />
+        Enable MITM attacker
+      </label>
+
+      <div class="actions">
+        <button id="simulate">Simulate Exchange</button>
+        <button id="randomize">Random Secrets</button>
+      </div>
+
+      <article id="metrics" class="card"></article>
+    </section>
+
+    <section class="workspace">
+      <article class="card">
+        <h2>Protocol Transcript</h2>
+        <pre id="transcript"></pre>
+      </article>
+      <article class="card">
+        <h2>Computation Details</h2>
+        <pre id="details"></pre>
+      </article>
+      <article class="card full">
+        <h2>Handshake Graph</h2>
+        <canvas id="graph"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
